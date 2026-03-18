@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="meta.title">Nitsan | Professional Cinematographer</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="">
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Heebo:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.344.0"></script>
+
+  <!-- Site Config (edit config/config.js to change all text) -->
+  <script src="config/config.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Loader -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-camera">
+        <div class="loader-lens"></div>
+      </div>
+      <div class="loader-text">Loading...</div>
+    </div>
+  </div>
+
+  <!-- Cursor Follower -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-outline" id="cursorOutline"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text" data-i18n="hero.name">Nitsan</span>
+        <span class="logo-bracket">]</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active" data-i18n="nav.home">Home</a>
+        <a href="#about" class="nav-link" data-i18n="nav.about">About</a>
+        <a href="#services" class="nav-link" data-i18n="nav.services">Services</a>
+        <a href="#portfolio" class="nav-link" data-i18n="nav.portfolio">Portfolio</a>
+        <a href="#gear" class="nav-link" data-i18n="nav.gear">Gear</a>
+        <a href="#testimonials" class="nav-link" data-i18n="nav.testimonials">Testimonials</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" data-i18n="nav.langSwitch">עב</button>
+        <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-bg">
+      <!-- Drop your photo into: assets/placeholders/hero-bg.jpg -->
+      <img src="assets/placeholders/hero-bg.jpg" alt="Nitsan with cinema equipment" id="heroImage">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-grain"></div>
+
+    <div class="hero-content">
+      <div class="hero-text">
+        <p class="hero-greeting reveal-text" data-i18n="hero.greeting">Hello, I'm</p>
+        <h1 class="hero-name reveal-text">
+          <span data-i18n="hero.name">Nitsan</span>
+        </h1>
+        <h2 class="hero-title reveal-text" data-i18n="hero.title">Professional Cinematographer</h2>
+        <p class="hero-subtitle reveal-text" data-i18n="hero.subtitle">Capturing moments that tell powerful stories.</p>
+        <div class="hero-cta reveal-text">
+          <a href="#portfolio" class="btn btn-primary" data-i18n="hero.cta">View My Work</a>
+          <a href="#contact" class="btn btn-outline" data-i18n="hero.ctaSecondary">Get In Touch</a>
+        </div>
+      </div>
+
+      <div class="hero-scroll-indicator">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </div>
+
+    <!-- Cinematic bars -->
+    <div class="cinema-bar cinema-bar-top"></div>
+    <div class="cinema-bar cinema-bar-bottom"></div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="about.sectionTag">About Me</span>
+        <h2 class="section-heading" data-i18n="about.heading">Telling Stories Through the Lens</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-image-wrapper reveal-up">
+          <!-- Drop your photo into: assets/placeholders/about-photo.jpg -->
+          <img src="assets/placeholders/about-photo.jpg" alt="Nitsan - Professional Cinematographer" class="about-image">
+          <div class="about-image-frame"></div>
+          <div class="about-image-accent"></div>
+        </div>
+
+        <div class="about-content reveal-up">
+          <p class="about-desc" data-i18n="about.description">With years of experience...</p>
+          <p class="about-desc-2" data-i18n="about.paragraph2">I specialize in...</p>
+
+          <div class="about-stats" id="aboutStats">
+            <!-- Stats rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showreel Section -->
+  <section id="showreel" class="section showreel">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="showreel.heading">Showreel</span>
+        <h2 class="section-heading" data-i18n="showreel.subtitle">Watch my latest work</h2>
+      </div>
+
+      <div class="showreel-wrapper reveal-up">
+        <div class="showreel-video" id="showreelVideo">
+          <div class="video-overlay" id="showreelOverlay">
+            <button class="play-btn" id="showreelPlayBtn" aria-label="Play showreel">
+              <i data-lucide="play" class="play-icon"></i>
+            </button>
+          </div>
+          <div class="video-frame" id="showreelFrame"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="section services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="services.sectionTag">Services</span>
+        <h2 class="section-heading" data-i18n="services.heading">What I Do</h2>
+        <p class="section-subtitle" data-i18n="services.subtitle">Professional services tailored to your vision</p>
+      </div>
+
+      <div class="services-grid" id="servicesGrid">
+        <!-- Services rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="section portfolio">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="portfolio.sectionTag">Portfolio</span>
+        <h2 class="section-heading" data-i18n="portfolio.heading">Selected Works</h2>
+        <p class="section-subtitle" data-i18n="portfolio.subtitle">A curated selection of my best work</p>
+      </div>
+
+      <div class="portfolio-filters" id="portfolioFilters">
+        <!-- Filters rendered by JS -->
+      </div>
+
+      <div class="portfolio-grid" id="portfolioGrid">
+        <!-- Portfolio items rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D Gear Section -->
+  <section id="gear" class="section gear">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="gear.sectionTag">My Gear</span>
+        <h2 class="section-heading" data-i18n="gear.heading">Professional Equipment</h2>
+        <p class="section-subtitle" data-i18n="gear.subtitle">Industry-leading equipment</p>
+      </div>
+
+      <div class="gear-content">
+        <div class="gear-3d-embed reveal-up">
+          <iframe title="Cinema Camera 3D Model"
+            src="https://sketchfab.com/models/e1fec87c8ae0487f964d20de2559aa62/embed?autospin=0.3&autostart=1&preload=1&ui_theme=dark&ui_infos=0&ui_inspector=0&ui_stop=0&ui_watermark=0&ui_watermark_link=0&ui_ar=0&ui_help=0&ui_settings=0&ui_vr=0&ui_fullscreen=0&ui_annotations=0&transparent=1&camera=0"
+            allow="autoplay; fullscreen; xr-spatial-tracking"
+            loading="eager"
+            allowfullscreen></iframe>
+          <p class="gear-interact-label" data-i18n="gear.interactiveLabel">Interact with the 3D camera model</p>
+        </div>
+
+        <div class="gear-list reveal-up" id="gearList">
+          <!-- Gear items rendered by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="section testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="testimonials.sectionTag">Testimonials</span>
+        <h2 class="section-heading" data-i18n="testimonials.heading">What Clients Say</h2>
+        <p class="section-subtitle" data-i18n="testimonials.subtitle">Trusted by leading brands</p>
+      </div>
+
+      <div class="testimonials-slider" id="testimonialsSlider">
+        <!-- Testimonials rendered by JS -->
+      </div>
+
+      <div class="testimonials-nav">
+        <button class="testimonial-prev" id="testimonialPrev" aria-label="Previous testimonial">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <div class="testimonials-dots" id="testimonialsDots"></div>
+        <button class="testimonial-next" id="testimonialNext" aria-label="Next testimonial">
+          <i data-lucide="chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="contact.sectionTag">Contact</span>
+        <h2 class="section-heading" data-i18n="contact.heading">Let's Create Together</h2>
+        <p class="section-subtitle" data-i18n="contact.subtitle">Have a project in mind?</p>
+      </div>
+
+      <div class="contact-grid">
+        <form class="contact-form reveal-up" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <input type="text" id="formName" required placeholder=" ">
+              <label for="formName" data-i18n="contact.form.name">Your Name</label>
+              <div class="form-line"></div>
+            </div>
+            <div class="form-group">
+              <input type="email" id="formEmail" required placeholder=" ">
+              <label for="formEmail" data-i18n="contact.form.email">Your Email</label>
+              <div class="form-line"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <input type="tel" id="formPhone" placeholder=" ">
+              <label for="formPhone" data-i18n="contact.form.phone">Phone Number</label>
+              <div class="form-line"></div>
+            </div>
+            <div class="form-group">
+              <select id="formProject" required>
+                <option value="" disabled selected></option>
+              </select>
+              <label for="formProject" data-i18n="contact.form.project">Project Type</label>
+              <div class="form-line"></div>
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <textarea id="formMessage" rows="4" required></textarea>
+            <label for="formMessage" data-i18n="contact.form.message">Tell me about your project...</label>
+            <div class="form-line"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-submit">
+            <span data-i18n="contact.form.submit">Send Message</span>
+            <i data-lucide="send"></i>
+          </button>
+        </form>
+
+        <div class="contact-info reveal-up">
+          <div class="contact-info-card">
+            <div class="info-item">
+              <div class="info-icon"><i data-lucide="mail"></i></div>
+              <div>
+                <h4>Email</h4>
+                <a href="#" id="contactEmail" class="info-value"></a>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon"><i data-lucide="phone"></i></div>
+              <div>
+                <h4>Phone</h4>
+                <a href="#" id="contactPhone" class="info-value"></a>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon"><i data-lucide="map-pin"></i></div>
+              <div>
+                <h4>Location</h4>
+                <span id="contactLocation" class="info-value"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-links" id="socialLinks">
+            <!-- Social links rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <span class="logo-bracket">[</span>
+          <span class="logo-text" data-i18n="hero.name">Nitsan</span>
+          <span class="logo-bracket">]</span>
+        </div>
+        <p class="footer-tagline" data-i18n="footer.tagline">Crafting visual stories that inspire.</p>
+        <div class="footer-divider"></div>
+        <p class="footer-copyright">
+          &copy; <span id="currentYear"></span> <span data-i18n="footer.copyright">Nitsan Cinematography. All rights reserved.</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Video Modal -->
+  <div class="video-modal" id="videoModal">
+    <button class="modal-close" id="modalClose" aria-label="Close">
+      <i data-lucide="x"></i>
+    </button>
+    <div class="modal-content">
+      <div class="modal-video" id="modalVideo"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+</body>
+</html>
